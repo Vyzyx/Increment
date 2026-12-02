@@ -4,7 +4,14 @@
 let points = 0;
 let autoClickers = 0;
 let upgradeCost = 10;
-const SAVE_VERSION = 1;
+
+let clickPower = 1;
+let clickUpgradeCost = 25;
+
+let autoClickerPower = 1;
+let autoClickerPowerCost = 50;
+
+const SAVE_VERSION = 3;
 let saveLoadBlocked = false;
 
 // HTML ELEMENTS
@@ -18,6 +25,10 @@ const saveButton = document.querySelector("#save-button");
 const resetButton = document.querySelector("#reset-button");
 const saveStatus = document.querySelector("#save-status");
 
+const clickUpgradeButton = document.querySelector("#click-upgrade-button");
+
+const autoPowerButton =
+    document.querySelector("#auto-power-button");
 
 // SAVE GAME
 
@@ -27,12 +38,15 @@ function saveGame() {
     if (saveLoadBlocked) return;
 
     const saveData = {
-        version: SAVE_VERSION,
-        points: points,
-        autoClickers: autoClickers,
-        upgradeCost: upgradeCost
-    };
-
+    version: SAVE_VERSION,
+    points: points,
+    autoClickers: autoClickers,
+    upgradeCost: upgradeCost,
+    clickPower: clickPower,
+    clickUpgradeCost: clickUpgradeCost,
+    autoClickerPower: autoClickerPower,
+    autoClickerPowerCost: autoClickerPowerCost
+};
     localStorage.setItem("incrementSave", JSON.stringify(saveData));
 
     saveStatus.textContent = "Game saved!";
@@ -72,17 +86,32 @@ function loadGame() {
 
         }
 
-        // SAVE MIGRATION
+        // VERSION 0 TO VERSION 1
 
-        if (saveData.version === 0) {
+if (saveData.version === 0) {
 
-            // Version 0 to version 1.
-            // No new properties are needed yet.
+    saveData.version = 1;
 
-            saveData.version = 1;
+}
 
-        }
+// VERSION 1 TO VERSION 2
 
+if (saveData.version === 1) {
+
+    saveData.clickPower = 1;
+    saveData.clickUpgradeCost = 25;
+
+    saveData.version = 2;
+
+}
+// VERSION 2 TO VERSION 3
+
+if (saveData.version === 2) {
+    saveData.autoClickerPower = 1;
+    saveData.autoClickerPowerCost = 50;
+
+    saveData.version = 3;
+}
         // CHECK SAVE VERSION
 
         if (saveData.version !== SAVE_VERSION) {
@@ -103,7 +132,22 @@ function loadGame() {
             ? Math.max(1, saveData.upgradeCost)
             : 10;
 
-        // SAVE THE UPDATED FORMAT
+            clickPower = Number.isInteger(saveData.clickPower)
+    ? Math.max(1, saveData.clickPower)
+    : 1;
+
+clickUpgradeCost = Number.isFinite(saveData.clickUpgradeCost)
+    ? Math.max(1, saveData.clickUpgradeCost)
+    : 25;
+    autoClickerPower = Number.isInteger(saveData.autoClickerPower)
+    ? Math.max(1, saveData.autoClickerPower)
+    : 1;
+
+autoClickerPowerCost = Number.isFinite(saveData.autoClickerPowerCost)
+    ? Math.max(1, saveData.autoClickerPowerCost)
+    : 50;    
+    
+    // SAVE THE UPDATED FORMAT
 
         saveGame();
 
@@ -125,10 +169,12 @@ function loadGame() {
 function updateDisplay() {
 
     pointsDisplay.textContent = Math.floor(points);
-    rateDisplay.textContent = autoClickers + " points per second";
+    rateDisplay.textContent =
+    (autoClickers * autoClickerPower) + " points per second";
 
     upgradeButton.textContent = "Buy: " + upgradeCost + " points";
-
+autoPowerButton.textContent =
+    "Buy: " + autoClickerPowerCost + " points";
 }
 
 
@@ -136,7 +182,7 @@ function updateDisplay() {
 
 clickButton.addEventListener("click", function() {
 
-    points += 1;
+    points += clickPower;
 
     updateDisplay();
     saveGame();
@@ -162,16 +208,44 @@ upgradeButton.addEventListener("click", function() {
 
 });
 
+autoPowerButton.addEventListener("click", function() {
+    if (points >= autoClickerPowerCost) {
+        points -= autoClickerPowerCost;
+        autoClickerPower += 1;
+        autoClickerPowerCost =
+            Math.ceil(autoClickerPowerCost * 2);
+
+        updateDisplay();
+        saveGame();
+    }
+});
+
+// BUYING CLICK POWER UPGRADE
+
+clickUpgradeButton.addEventListener("click", function() {
+
+    if (points >= clickUpgradeCost) {
+
+        points -= clickUpgradeCost;
+
+        clickPower += 1;
+
+        clickUpgradeCost = Math.ceil(clickUpgradeCost * 1.8);
+
+        updateDisplay();
+        saveGame();
+
+    }
+
+});
+
 
 // AUTOMATIC POINT GENERATION
 
 setInterval(function() {
-
-    points += autoClickers;
-
+    points += autoClickers * autoClickerPower;
     updateDisplay();
     saveGame();
-
 }, 1000);
 
 
@@ -195,6 +269,10 @@ resetButton.addEventListener("click", function() {
         points = 0;
         autoClickers = 0;
         upgradeCost = 10;
+clickPower = 1;
+clickUpgradeCost = 25;
+autoClickerPower = 1;
+autoClickerPowerCost = 50;
 
         saveLoadBlocked = false;
 

@@ -117,7 +117,7 @@ main {
     font-size: 14px;
 }
 
-#upgrade-button {
+.upgrade-button {
     background-color: var(--accent);
     color: var(--background);
     border: none;
@@ -125,9 +125,10 @@ main {
     padding: 12px;
     cursor: pointer;
     font-weight: bold;
+    transition: 0.15s;
 }
 
-#upgrade-button:hover {
+.upgrade-button:hover {
     background-color: var(--accent-hover);
 }
 
@@ -221,7 +222,7 @@ footer {
         text-align: center;
     }
 
-    #upgrade-button {
+    .upgrade-button {
         width: 100%;
     }
 
