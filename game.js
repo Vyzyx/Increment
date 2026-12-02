@@ -4,7 +4,8 @@
 let points = 0;
 let autoClickers = 0;
 let upgradeCost = 10;
-
+const SAVE_VERSION = 1;
+let saveLoadBlocked = false;
 
 // HTML ELEMENTS
 
@@ -22,7 +23,11 @@ const saveStatus = document.querySelector("#save-status");
 
 function saveGame() {
 
+    //Don't overwrite saves from a newer game version
+    if (saveLoadBlocked) return;
+
     const saveData = {
+        version: SAVE_VERSION,
         points: points,
         autoClickers: autoClickers,
         upgradeCost: upgradeCost
@@ -41,15 +46,74 @@ function loadGame() {
 
     const savedGame = localStorage.getItem("incrementSave");
 
-    if (savedGame) {
+    if (!savedGame) return;
 
-        const saveData = JSON.parse(savedGame);
+    try {
 
-        points = saveData.points;
-        autoClickers = saveData.autoClickers;
-        upgradeCost = saveData.upgradeCost;
+        let saveData = JSON.parse(savedGame);
+
+        // OLD SAVE DETECTION
+        // Saves without a version number are version 0.
+
+        if (saveData.version === undefined) {
+            saveData.version = 0;
+        }
+
+        // FUTURE SAVE PROTECTION
+
+        if (saveData.version > SAVE_VERSION) {
+
+            saveLoadBlocked = true;
+
+            saveStatus.textContent =
+                "This save requires a newer version of Increment.";
+
+            return;
+
+        }
+
+        // SAVE MIGRATION
+
+        if (saveData.version === 0) {
+
+            // Version 0 to version 1.
+            // No new properties are needed yet.
+
+            saveData.version = 1;
+
+        }
+
+        // CHECK SAVE VERSION
+
+        if (saveData.version !== SAVE_VERSION) {
+            throw new Error("Unsupported save version.");
+        }
+
+        // LOAD GAME DATA
+
+        points = Number.isFinite(saveData.points)
+            ? Math.max(0, saveData.points)
+            : 0;
+
+        autoClickers = Number.isInteger(saveData.autoClickers)
+            ? Math.max(0, saveData.autoClickers)
+            : 0;
+
+        upgradeCost = Number.isFinite(saveData.upgradeCost)
+            ? Math.max(1, saveData.upgradeCost)
+            : 10;
+
+        // SAVE THE UPDATED FORMAT
+
+        saveGame();
 
         saveStatus.textContent = "Previous save loaded.";
+
+    } catch (error) {
+
+        console.error("Save loading error:", error);
+
+        saveStatus.textContent = "Save file could not be loaded.";
 
     }
 
@@ -131,6 +195,8 @@ resetButton.addEventListener("click", function() {
         points = 0;
         autoClickers = 0;
         upgradeCost = 10;
+
+        saveLoadBlocked = false;
 
         localStorage.removeItem("incrementSave");
 
