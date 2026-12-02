@@ -1,0 +1,237 @@
+
+/* THEME COLORS */
+
+:root {
+    --background: #1e1e2e;
+    --surface: #313244;
+    --surface-light: #45475a;
+    --text: #cdd6f4;
+    --muted: #9399b2;
+    --accent: #cba6f7;
+    --accent-hover: #b4befe;
+    --green: #a6e3a1;
+}
+
+
+/* GENERAL PAGE */
+
+body {
+    background-color: var(--background);
+    color: var(--text);
+    font-family: sans-serif;
+    margin: 0;
+    text-align: center;
+}
+
+
+/* HEADER */
+
+header {
+    padding: 30px 20px;
+    background-color: var(--surface);
+}
+
+header h1 {
+    color: var(--accent);
+    letter-spacing: 4px;
+}
+
+header p {
+    color: var(--muted);
+}
+
+
+/* MAIN CONTENT */
+
+main {
+    max-width: 650px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+
+/* SCORE */
+
+.score-section {
+    background-color: var(--surface);
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.score-section h2 {
+    color: var(--accent);
+    font-size: 48px;
+    margin: 10px;
+}
+
+#rate {
+    color: var(--green);
+}
+
+
+/* CLICK BUTTON */
+
+#click-button {
+    background-color: var(--surface-light);
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    width: 180px;
+    height: 180px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 35px;
+    transition: 0.15s;
+}
+
+#click-button:hover {
+    background-color: var(--accent);
+    color: var(--background);
+}
+
+#click-button:active {
+    transform: scale(0.95);
+}
+
+
+/* UPGRADES */
+
+.upgrade-section {
+    text-align: left;
+    margin-top: 30px;
+}
+
+.upgrade-card {
+    background-color: var(--surface);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.upgrade-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+#upgrade-button {
+    background-color: var(--accent);
+    color: var(--background);
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#upgrade-button:hover {
+    background-color: var(--accent-hover);
+}
+
+
+/* FOOTER */
+
+footer {
+    color: var(--muted);
+    padding: 30px;
+}
+
+/* SAVE CONTROLS */
+
+.save-section {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+#save-button,
+#reset-button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+#save-button {
+    background-color: var(--green);
+    color: var(--background);
+}
+
+#save-button:hover {
+    opacity: 0.8;
+}
+
+#reset-button {
+    background-color: var(--surface-light);
+    color: var(--text);
+}
+
+#reset-button:hover {
+    background-color: #f38ba8;
+    color: var(--background);
+}
+
+#save-status {
+    width: 100%;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 20px 15px;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    main {
+        padding: 20px 15px;
+    }
+
+    .score-section {
+        padding: 20px;
+    }
+
+    .score-section h2 {
+        font-size: 40px;
+    }
+
+    #click-button {
+        width: 160px;
+        height: 160px;
+        margin: 25px 0;
+    }
+
+    .upgrade-card {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    #upgrade-button {
+        width: 100%;
+    }
+
+    .save-section {
+        flex-direction: column;
+    }
+
+    #save-button,
+    #reset-button {
+        width: 100%;
+    }
+
+}

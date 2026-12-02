@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Increment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>INCREMENT</h1>
+        <p>A little game about making numbers go up.</p>
+    </header>
+
+    <main>
+
+        <section class="score-section">
+            <p>TOTAL POINTS</p>
+            <h2 id="points">0</h2>
+            <p id="rate">0 points per second</p>
+        </section>
+
+        <section class="click-section">
+            <button id="click-button">
+                CLICK TO GENERATE
+            </button>
+            <p>Every click generates 1 point.</p>
+        </section>
+
+        <section class="upgrade-section">
+            <h2>UPGRADES</h2>
+
+            <div class="upgrade-card">
+                <div>
+                    <h3>Auto Clicker</h3>
+                    <p>Generates 1 point per second.</p>
+                </div>
+
+                <button id="upgrade-button">
+                    Buy: 10 points
+                </button>
+            </div>
+
+        </section>
+
+<section class="save-section">
+
+    <button id="save-button">
+        SAVE GAME
+    </button>
+
+    <button id="reset-button">
+        RESTART GAME
+    </button>
+
+    <p id="save-status">No save yet.</p>
+
+</section>
+
+    </main>
+
+    <footer>
+        <p>INCREMENT v0.1</p>
+    </footer>
+
+    <script src="game.js"></script>
+
+</body>
+</html>
