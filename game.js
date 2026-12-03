@@ -5,7 +5,7 @@
 const SAVE_VERSION = 5;
 
 const GAME_CONFIG = {
-    saveKey: "incrementDevSave",
+    saveKey: "incrementSave",
 
     factoryOutput: 25,
 
