@@ -110,6 +110,7 @@ main {
     justify-content: space-between;
     align-items: center;
     gap: 15px;
+     margin-bottom: 12px;
 }
 
 .upgrade-card p {
@@ -126,10 +127,23 @@ main {
     cursor: pointer;
     font-weight: bold;
     transition: 0.15s;
+   
 }
 
 .upgrade-button:hover {
     background-color: var(--accent-hover);
+}
+
+.upgrade-button:disabled,
+.upgrade-button:disabled:hover {
+    background-color: var(--surface-light);
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
+.upgrade-info .owned {
+    color: var(--green);
+    font-weight: bold;
 }
 
 
@@ -235,4 +249,24 @@ footer {
         width: 100%;
     }
 
+}
+
+.floating-text {
+    position: fixed;
+    color: var(--green);
+    font-size: 22px;
+    font-weight: bold;
+    pointer-events: none; /* so it never blocks your clicks */
+    animation: float-up 0.8s ease-out forwards;
+}
+
+@keyframes float-up {
+    from {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+    to {
+        opacity: 0;
+        transform: translate(-50%, -80px);
+    }
 }
